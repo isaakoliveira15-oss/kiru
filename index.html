@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiru | Editor de Vídeo</title>
+<meta name="description" content="Editor de vídeo para YouTube, Shorts, TikTok, Reels e animação. Envie o vídeo bruto e receba pronto para publicar.">
+<meta property="og:title" content="Kiru | Editor de Vídeo">
+<meta property="og:description" content="Shorts, vídeos longos para YouTube, animação 2D e 3D e thumbnails. Veja o showreel e os trabalhos.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --indigo:#2E2BB8; --indigo-escuro:#1a1870; --laranja:#EE8233; --grafite:#111; --branco:#fff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Montserrat, Arial, sans-serif; color:var(--branco); background:var(--indigo-escuro); line-height:1.55; }
+  .papel { background: radial-gradient(1200px 800px at 50% 0%, #3633d0 0%, var(--indigo) 45%, var(--indigo-escuro) 100%); }
+  .tit { font-family:"Luckiest Guy", Impact, sans-serif; font-weight:400; letter-spacing:1px; line-height:1.05;
+         text-shadow: 3px 3px 0 var(--grafite), -2px -2px 0 var(--grafite), 2px -2px 0 var(--grafite), -2px 2px 0 var(--grafite), 0 8px 18px rgba(0,0,0,.45); }
+  .laranja { color:var(--laranja); }
+  .container { width:min(1120px, 92vw); margin:0 auto; }
+
+  /* topo */
+  header { padding:42px 0 30px; text-align:center; }
+  .logo { width:min(250px, 55vw); }
+  header h1 { font-size:clamp(46px, 8vw, 92px); margin-top:14px; }
+  header p { font-size:clamp(16px, 2.2vw, 20px); max-width:680px; margin:14px auto 0; opacity:.92; }
+  .botoes { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:26px; }
+  .btn { display:inline-block; text-decoration:none; font-weight:800; font-size:17px; padding:14px 26px; border-radius:14px;
+         border:3px solid var(--grafite); box-shadow:5px 6px 0 var(--grafite); transition:transform .12s, box-shadow .12s; cursor:pointer; }
+  .btn:hover { transform:translate(-2px,-2px); box-shadow:7px 8px 0 var(--grafite); }
+  .btn-laranja { background:var(--laranja); color:var(--grafite); }
+  .btn-branco { background:var(--branco); color:var(--indigo); }
+
+  /* showreel */
+  .showreel { padding:10px 0 50px; }
+  .moldura { border:8px solid var(--branco); border-radius:24px; overflow:hidden; box-shadow:0 30px 70px rgba(0,0,0,.5); background:#000; }
+  .moldura video { width:100%; display:block; aspect-ratio:16/9; background:#000; }
+  .legenda-reel { text-align:center; margin-top:14px; font-weight:700; opacity:.85; }
+
+  section h2 { font-size:clamp(34px, 5vw, 56px); text-align:center; margin-bottom:8px; }
+  section .sub { text-align:center; opacity:.88; margin-bottom:30px; }
+  .bloco { padding:56px 0; }
+  .bloco.alt { background:rgba(0,0,0,.18); }
+
+  /* grade de trabalhos */
+  .grade { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:24px; }
+  .card { background:none; border:none; padding:0; text-align:left; color:inherit; cursor:pointer; font:inherit; }
+  .card img { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:18px; border:5px solid var(--branco);
+              box-shadow:0 14px 34px rgba(0,0,0,.45); transition:transform .15s; display:block; }
+  .card:hover img, .card:focus-visible img { transform:translateY(-4px) rotate(-.6deg); }
+  .card h3 { font-size:19px; font-weight:800; margin:14px 4px 4px; }
+  .card p { font-size:15px; opacity:.85; margin:0 4px; }
+  .card .play { display:inline-block; margin:10px 4px 0; font-weight:800; font-size:14px; color:var(--laranja); }
+
+  /* thumbs */
+  .thumbs { display:grid; grid-template-columns:2.2fr 1fr 1fr 1fr; gap:18px; align-items:center; }
+  .thumbs img { width:100%; border-radius:14px; border:5px solid var(--branco); box-shadow:0 14px 30px rgba(0,0,0,.4); display:block; }
+
+  /* como funciona */
+  .passos { display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+  .passo { background:rgba(255,255,255,.08); border:2px solid rgba(255,255,255,.18); border-radius:20px; padding:26px; }
+  .num { width:56px; height:56px; border-radius:50%; background:var(--laranja); color:var(--grafite); font-weight:800; font-size:28px;
+         display:flex; align-items:center; justify-content:center; border:3px solid var(--grafite); margin-bottom:14px; }
+  .passo h3 { font-size:20px; margin-bottom:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:34px; }
+  .chip { background:var(--branco); color:var(--indigo); font-weight:800; padding:10px 18px; border-radius:999px; font-size:15px; }
+
+  /* contato */
+  .contato { text-align:center; padding:70px 0 80px; }
+  .contato p { max-width:620px; margin:0 auto 26px; font-size:18px; }
+  footer { text-align:center; padding:22px; font-size:13px; opacity:.6; }
+
+  /* janela do vídeo */
+  dialog { border:none; background:transparent; max-width:96vw; max-height:96vh; margin:auto; padding:0; overflow:visible; }
+  dialog::backdrop { background:rgba(5,4,25,.88); }
+  .janela { display:flex; gap:28px; align-items:center; color:var(--branco); }
+  .janela video { border:6px solid var(--branco); border-radius:18px; background:#000; display:block; max-height:86vh; }
+  .janela.vertical video { height:86vh; aspect-ratio:9/16; max-width:92vw; object-fit:contain; }
+  .janela.deitado video { width:min(1100px, 92vw); aspect-ratio:16/9; }
+  .janela.deitado { flex-direction:column; }
+  .info { max-width:340px; }
+  .info h3 { font-size:28px; margin-bottom:10px; }
+  .fechar { position:fixed; top:16px; right:22px; font-size:40px; line-height:1; color:#fff; background:none; border:none; cursor:pointer; }
+
+  @media (max-width:760px) {
+    .passos { grid-template-columns:1fr; }
+    .thumbs { grid-template-columns:1fr 1fr 1fr; }
+    .thumbs img:first-child { grid-column:1 / -1; }
+    .janela { flex-direction:column; gap:14px; }
+    .janela.vertical video { height:70vh; }
+    .info { max-width:92vw; text-align:center; }
+    .info p { display:none; }
+  }
+</style>
+</head>
+<body class="papel">
+
+<header class="container">
+  <img class="logo" src="img/logo.png" alt="Kiru">
+  <h1 class="tit">EDITOR DE <span class="laranja">VÍDEO</span></h1>
+  <p>Você grava e envia o vídeo bruto. Eu entrego pronto para publicar no YouTube, TikTok, Instagram e Shorts, com cortes, legendas, efeitos sonoros e música.</p>
+  <div class="botoes">
+    <a class="btn btn-laranja" href="#trabalhos">Ver trabalhos</a>
+    <a class="btn btn-branco" href="#contato">Solicitar orçamento</a>
+  </div>
+</header>
+
+<section class="showreel container">
+  <div class="moldura">
+    <video src="videos/showreel.mp4" poster="img/showreel.jpg" controls playsinline preload="metadata"></video>
+  </div>
+  <p class="legenda-reel">Showreel: meus trabalhos em 46 segundos</p>
+</section>
+
+<section class="bloco alt" id="trabalhos">
+  <div class="container">
+    <h2 class="tit">TRABALHOS</h2>
+    <p class="sub">Clique em um trabalho para assistir.</p>
+    <div class="grade" id="grade"></div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="container">
+    <h2 class="tit">THUMB<span class="laranja">NAILS</span></h2>
+    <p class="sub">Horizontais e verticais, pensadas para se destacar na busca e na página inicial.</p>
+    <div class="thumbs">
+      <img src="img/thumb-h.jpg" alt="Thumbnail horizontal de vídeo de Roblox">
+      <img src="img/tv-book-of-dragons-aurora.jpg" alt="Thumbnail vertical: voo de dragão">
+      <img src="img/tv-fresh-animations.jpg" alt="Thumbnail vertical: mobs animados">
+      <img src="img/tv-diorama.jpg" alt="Thumbnail vertical: mapa em maquete">
+    </div>
+  </div>
+</section>
+
+<section class="bloco alt">
+  <div class="container">
+    <h2 class="tit">COMO <span class="laranja">FUNCIONA</span></h2>
+    <p class="sub">Simples para você, do envio ao vídeo pronto.</p>
+    <div class="passos">
+      <div class="passo"><div class="num">1</div><h3>Você envia o vídeo bruto</h3><p>Pelo Google Drive ou WeTransfer, junto com o estilo que deseja e uma referência, se tiver.</p></div>
+      <div class="passo"><div class="num">2</div><h3>Eu envio uma prévia</h3><p>Você assiste e indica o que quer ajustar antes da versão final.</p></div>
+      <div class="passo"><div class="num">3</div><h3>Você recebe pronto</h3><p>Arquivo final em alta qualidade, com o volume no padrão das plataformas.</p></div>
+    </div>
+    <div class="chips">
+      <span class="chip">Corte de pausas e erros</span>
+      <span class="chip">Legenda animada</span>
+      <span class="chip">Efeitos sonoros</span>
+      <span class="chip">Música sem direitos autorais</span>
+      <span class="chip">Zoom e memes na medida</span>
+      <span class="chip">Áudio tratado</span>
+      <span class="chip">Thumbnail</span>
+    </div>
+  </div>
+</section>
+
+<section class="contato container" id="contato">
+  <h2 class="tit">VAMOS EDITAR O <span class="laranja">SEU VÍDEO?</span></h2>
+  <p>Envie uma mensagem com o tipo de vídeo e o prazo. Eu respondo com o orçamento.</p>
+  <div class="botoes" id="botoes-contato"></div>
+</section>
+
+<footer>Kiru · Editor de vídeo · Os vídeos de gameplay de terceiros mostram o crédito do criador original.</footer>
+
+<dialog id="janela" aria-label="Vídeo do trabalho">
+  <button class="fechar" aria-label="Fechar" onclick="fecharJanela()">×</button>
+  <div class="janela" id="janela-conteudo">
+    <video id="janela-video" controls playsinline></video>
+    <div class="info"><h3 class="tit" id="janela-titulo"></h3><p id="janela-texto"></p></div>
+  </div>
+</dialog>
+
+<script>
+  // ===== CONTATO: preencha com os seus links (deixe "" para esconder o botão) =====
+  const CONTATO = {
+    instagram: "",   // ex.: "https://instagram.com/seuperfil"
+    tiktok: "",      // ex.: "https://tiktok.com/@seuperfil"
+    whatsapp: "",    // ex.: "https://wa.me/5571999999999"
+    email: "",       // ex.: "mailto:seuemail@gmail.com"
+    noventaenove: "" // ex.: link do seu perfil no 99freelas
+  };
+
+  const TRABALHOS = [
+    {id:"shorts-minecraft", capa:"02_shorts_minecraft", tipo:"vertical", titulo:"Shorts dinâmicos de Minecraft",
+     texto:"Vídeo curto vertical no formato de review de mod: sem pausas, legenda palavra por palavra, efeitos sonoros sincronizados e enquadramento pensado para celular."},
+    {id:"youtube-roblox", capa:"03_youtube_roblox", tipo:"deitado", titulo:"Vídeo longo para YouTube (trecho)",
+     texto:"Trecho de 45 segundos de um vídeo de 27 minutos para um canal de Roblox: abertura com gancho, cortes de ritmo, destaques e efeitos sonoros. A thumbnail também foi feita por mim."},
+    {id:"antes-depois", capa:"04_antes_depois", tipo:"vertical", titulo:"Antes e depois: GTA 6",
+     texto:"Vídeo original e versão editada lado a lado: corte para formato vertical, legenda, memes e efeitos sonoros."},
+    {id:"facecam", capa:"05_facecam", tipo:"vertical", titulo:"Gameplay com facecam",
+     texto:"Gameplay de Fortnite com a câmera da criadora posicionada sem cobrir o jogo, legendas e efeitos nos momentos de reação."},
+    {id:"animacao-2d", capa:"06_animacao_2d", tipo:"vertical", titulo:"Animação 2D narrada",
+     texto:"Short animado que conta uma história completa em menos de um minuto: roteiro, narração, cenários, personagens, legendas e trilha."},
+    {id:"animacao-3d", capa:"07_animacao_3d", tipo:"vertical", titulo:"Série animada em 3D",
+     texto:"Episódio de série com personagem próprio, cenários, câmera e legendas. O final traz uma pergunta para o público escolher o próximo episódio."},
+    {id:"pngtuber", capa:"08_pngtuber", tipo:"vertical", titulo:"PNGtuber respondendo comentários",
+     texto:"Personagem animada sobre gameplay de Minecraft, com expressões que acompanham a fala, comentários na tela e legenda."},
+    {id:"negocio", capa:"09_negocio", tipo:"vertical", titulo:"Vídeo para pequeno negócio",
+     texto:"Vídeo vertical para o Instagram de uma loja de artesanato: apresentação dos produtos com a identidade visual da marca."}
+  ];
+
+  const grade = document.getElementById("grade");
+  TRABALHOS.forEach(t => {
+    const b = document.createElement("button");
+    b.className = "card";
+    b.innerHTML = `<img src="capas/${t.capa}.jpg" alt="${t.titulo}" loading="lazy"><h3>${t.titulo}</h3><p>${t.texto.split(":")[0].split(".")[0]}.</p><span class="play">▶ Assistir</span>`;
+    b.onclick = () => abrirJanela(t);
+    grade.appendChild(b);
+  });
+
+  const janela = document.getElementById("janela");
+  const jv = document.getElementById("janela-video");
+  function abrirJanela(t) {
+    document.getElementById("janela-conteudo").className = "janela " + t.tipo;
+    document.getElementById("janela-titulo").textContent = t.titulo;
+    document.getElementById("janela-texto").textContent = t.texto;
+    jv.poster = `img/${t.id}.jpg`;
+    jv.src = `videos/${t.id}.mp4`;
+    janela.showModal();
+    jv.play().catch(() => {});
+  }
+  function fecharJanela() { jv.pause(); jv.removeAttribute("src"); jv.load(); janela.close(); }
+  janela.addEventListener("click", e => { if (e.target === janela) fecharJanela(); });
+  janela.addEventListener("close", () => { jv.pause(); });
+
+  const nomes = {instagram:"Instagram", tiktok:"TikTok", whatsapp:"WhatsApp", email:"E-mail", noventaenove:"99freelas"};
+  const bc = document.getElementById("botoes-contato");
+  Object.entries(CONTATO).forEach(([k, url], i) => {
+    if (!url) return;
+    const a = document.createElement("a");
+    a.className = "btn " + (i % 2 ? "btn-branco" : "btn-laranja");
+    a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = nomes[k];
+    bc.appendChild(a);
+  });
+  if (!bc.children.length) {
+    // sem contato preenchido: esconde a seção de contato e o botão do topo
+    document.getElementById("contato").style.display = "none";
+    document.querySelector('a[href="#contato"]').style.display = "none";
+  }
+</script>
+</body>
+</html>
